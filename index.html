@@ -22,7 +22,13 @@ linear-gradient(#0a1626,#050b14);background-attachment:fixed}
 .disp{font-family:'Playfair Display',Georgia,serif}
 main{max-width:520px;margin:0 auto;padding:30px 22px 50px;position:relative;z-index:1;text-align:center}
 main::before{content:"";position:absolute;inset:12px;border:1px solid var(--oro);pointer-events:none;z-index:-1}
-.gold{background:linear-gradient(#f7dc9f,#c8893f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{background:linear-gradient(100deg,#c8893f 0%,#f7dc9f 35%,#fffbe8 50%,#f7dc9f 65%,#c8893f 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 3.5s linear infinite;filter:drop-shadow(0 0 6px rgba(243,208,142,.35))}
+@keyframes brillo{from{background-position:150% 0}to{background-position:-50% 0}}
+@keyframes pulso{50%{text-shadow:0 0 10px rgba(243,208,142,.85)}}
+.reloj b,.padres small,.carrera,.fila small,.acto h2,.fin,.regalo{animation:pulso 3s ease-in-out infinite}
+.birrete{animation:pulsoimg 3s ease-in-out infinite}
+@keyframes pulsoimg{50%{filter:drop-shadow(0 0 8px rgba(243,208,142,.8))}}
+@media (prefers-reduced-motion:reduce){.gold,.reloj b,.padres small,.carrera,.fila small,.acto h2,.fin,.regalo,.birrete{animation:none}}
 .birrete{width:84px;margin:6px auto 0}
 .linea{height:1px;background:linear-gradient(90deg,transparent,var(--oro),transparent);margin:18px 0}
 .cel{letter-spacing:.3em;font-size:1.15rem;margin:10px 0 0;text-transform:uppercase}
@@ -49,6 +55,7 @@ h1{font-family:'Playfair Display',serif;font-weight:700;font-size:2.7rem;margin:
 .fila em{font-style:normal;font-size:.98rem;opacity:.9;display:block}
 .btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:13px 26px;border:1px solid var(--oro);border-radius:40px;color:var(--oro2);text-decoration:none;font:500 .85rem 'Playfair Display',serif;letter-spacing:.12em;background:rgba(217,169,91,.1)}
 .btn svg{width:18px;height:18px}
+.regalo{margin:24px 0 0;font-size:1.15rem;font-style:italic;line-height:1.6;color:var(--oro2)}
 .fin{margin:26px 0 0;font:500 1rem 'Playfair Display',serif;letter-spacing:.14em;color:var(--oro2)}
 :focus-visible{outline:3px solid var(--oro2);outline-offset:3px}
 #confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
@@ -83,6 +90,8 @@ h1{font-family:'Playfair Display',serif;font-weight:700;font-size:2.7rem;margin:
 <div class="fila"><svg viewBox="0 0 24 24" fill="none" stroke="#d9a95b" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>HORA</small><span>9:00 a.m.</span></div></div>
 <div class="fila"><svg viewBox="0 0 24 24" fill="none" stroke="#d9a95b" stroke-width="1.5" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.500 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg><div><small>LUGAR</small><span>Facultad de Ciencias y Tecnología</span><em>Salón Rosendo Fumañas<br>Calle Regimiento Campos 6 de Infantería 180, Sucre</em></div></div>
 </section>
+
+<p class="regalo">El mejor regalo es tu compañía,<br>compartir contigo este día tan especial.</p>
 
 <a class="btn" id="como" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>CÓMO LLEGAR</a>
 <p class="fin">¡TE ESPERO!</p>
